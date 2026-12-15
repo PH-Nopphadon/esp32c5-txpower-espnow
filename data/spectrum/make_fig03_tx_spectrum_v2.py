@@ -1,10 +1,10 @@
 """
 Fig. 3 (v2, review revision 2026-12-06) -- conducted TX spectra of the ESP32-C5
-  3 rows (CH1, CH6, CH13) x 2 columns (board 1, board 2)
+  2 rows (board 1, board 2) x 3 columns (CH1, CH6, CH13)
   Data: new measurement with identical analyzer settings for every file
         (N9322C, RBW 300 kHz, preamp off, att 10 dB, max hold, pos. peak)
         folders  "new tx1"  (board 1)  and  "new tx2"  (board 2)
-        files  conducted/board<n>/cond_b<n>_ch<cc>_<request>.csv , e.g. cond_b1_ch06_p20dBm.csv
+        file names  <request>C<channel>.CSV , e.g. +20C6.CSV, -20C13.CSV
   Requests +20 ... +2 dBm: light-to-dark ramp of the channel colour.
   Requests 0 and -20 dBm (rejected by the driver -> stay at +2 dBm): gray dashed.
   Legend: 20 MHz channel power relative to the +20 dBm request.
@@ -27,17 +27,17 @@ OUT_FILE = HERE / "fig03_tx_spectrum_v2.jpg"
 CP_OUT = HERE / "fig03_channel_power_v2.csv"
 
 FIG_WIDTH_MM = 122
-FIG_HEIGHT_MM = 125
+FIG_HEIGHT_MM = 84
 DPI = 400
 FONT_FAMILY = ["Times New Roman", "Times", "Liberation Serif", "DejaVu Serif"]
 FONT_SIZE = 8
 TICK_SIZE = 7
-LEGEND_SIZE = 5.8
+LEGEND_SIZE = 5.0
 
 RBW_NOISE_FACTOR = 1.06
-Y_RANGE = (-70, -30)          # PSD, dBm/MHz
+Y_RANGE = (-70, -14)          # PSD, dBm/MHz
 HALF_SPAN_MHZ = 20
-CHANNEL_BW_MHZ = 20
+CHANNEL_BW_MHZ = 22                 # 802.11b occupied bandwidth
 
 ACCEPTED = [20, 16, 12, 8, 4, 2]          # requests applied by the driver
 REJECTED = [0, -20]                       # rejected -> previous (+2) stays
@@ -102,14 +102,15 @@ def main():
         "xtick.direction": "in", "ytick.direction": "in",
         "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.5,
     })
-    fig, axes = plt.subplots(len(CHANNELS), len(BOARDS), sharey=True,
+    fig, axes = plt.subplots(len(BOARDS), len(CHANNELS), sharey=True,
                              figsize=(FIG_WIDTH_MM / 25.4, FIG_HEIGHT_MM / 25.4))
     rows = ["board,channel,request_dBm,channel_power_dBm,relative_dB"]
     k = 0
     for r, ch in enumerate(CHANNELS):
         fc = CH_FREQ_GHZ[ch] * 1e9
         for c, (board, folder) in enumerate(BOARDS):
-            ax = axes[r, c]
+            ax = axes[c, r]
+            k = c * len(CHANNELS) + r
             ax.axvspan((fc - CHANNEL_BW_MHZ * 5e5) / 1e9, (fc + CHANNEL_BW_MHZ * 5e5) / 1e9,
                        color=COLOR_BAND, lw=0, zorder=0)
             cp = {}
@@ -129,20 +130,18 @@ def main():
                 rows.append(f"{board},{ch},{s},{cp[s]:.2f},{cp[s] - ref:.2f}")
 
             ax.set_xlim((fc - HALF_SPAN_MHZ * 1e6) / 1e9, (fc + HALF_SPAN_MHZ * 1e6) / 1e9)
-            ax.set_xticks(np.round(fc / 1e9 + np.arange(-0.02, 0.0201, 0.01), 3))
+            ax.set_xticks(np.round(fc / 1e9 + np.array([-0.015, 0.0, 0.015]), 3))
             ax.set_ylim(*Y_RANGE)
-            if c == 0:
+            if r == 0:
                 ax.set_ylabel("PSD (dBm/MHz)")
-            if r == len(CHANNELS) - 1:
+            if c == len(BOARDS) - 1:
                 ax.set_xlabel("Frequency (GHz)")
-            ax.text(0.02, 0.96, f"({'abcdef'[k]}) {ch}, {board}", transform=ax.transAxes,
-                    ha="left", va="top", fontsize=FONT_SIZE, fontweight="bold")
-            ax.text(0.02, 0.83, f"+20 dBm: {fmt(ref)} dBm", transform=ax.transAxes,
-                    ha="left", va="top", fontsize=LEGEND_SIZE)
-            ax.legend(loc="upper right", ncol=1, frameon=True, framealpha=0.85, edgecolor="none",
+            ax.set_title(f"({'abcdef'[k]}) {board}, {ch}",
+                         fontsize=FONT_SIZE - 1, pad=2)
+            ax.legend(loc="upper right", ncol=2, columnspacing=0.6,
+                      title=f"+20 dBm: {fmt(ref)} dBm", title_fontsize=LEGEND_SIZE, frameon=True, framealpha=0.85, edgecolor="none",
                       handlelength=1.4, handletextpad=0.4, labelspacing=0.1, borderpad=0.25,
                       borderaxespad=0.15)
-            k += 1
     fig.tight_layout(pad=0.3, h_pad=0.4, w_pad=0.4)
     fig.savefig(OUT_FILE, dpi=DPI, pil_kwargs={"quality": 95})
     CP_OUT.write_text("\n".join(rows) + "\n")

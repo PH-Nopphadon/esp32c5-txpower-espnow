@@ -1,11 +1,11 @@
 """
 Fig. 4 (v2, review revision 2026-12-06) -- received spectra at 1 m and ambient interference
-  3 rows: (a) CH1, (b) CH6, (c) CH13
+  1 row x 3 columns: (a) CH1, (b) CH6, (c) CH13
   Data: ONLY the folder "new rx" (N9322C, RBW 300 kHz, preamp off, att 10 dB,
         max hold, pos. peak; R1 on the TX, R2 on the analyzer, 1 m)
-        received_1m/rx1m_b1_ch<cc>_<request>.csv  for +20 ... -20 dBm (p20dBm ... m20dBm)
-        ambient_1m/ambient_ch<cc>_run<r>.csv (TX off); one run per channel is plotted
-        (the *_backup.csv files of CH1 are not used)
+        <request>C<channel>.CSV  for +20, +16, +12, +8, +4, +2, 0, -20 dBm
+        ambient (TX off), one run per channel: NOC1.CSV, NOC6.1.CSV, NOC13.1.CSV
+        (backups +16C1000.CSV / +20C1000.CSV are not used)
   Accepted requests +20 ... +2: ramp of the channel colour (dark -> light).
   Rejected 0 and -20 (output stays at +2 dBm): gray dashed / dotted.
   Ambient: black dashed. Legend: absolute 20 MHz channel power.
@@ -29,16 +29,16 @@ CHANNELS = ["1", "6", "13"]
 AMBIENT_FILE = {"1": "ambient_ch01_run1.csv", "6": "ambient_ch06_run2.csv", "13": "ambient_ch13_run2.csv"}
 
 FIG_WIDTH_MM = 122
-FIG_HEIGHT_MM = 125
+FIG_HEIGHT_MM = 58
 DPI = 400
 FONT_FAMILY = ["Times New Roman", "Times", "Liberation Serif", "DejaVu Serif"]
 FONT_SIZE = 8
 TICK_SIZE = 7
-LEGEND_SIZE = 5.6
+LEGEND_SIZE = 4.9
 RBW_NOISE_FACTOR = 1.06
-CHANNEL_BW_HZ = 20e6
+CHANNEL_BW_HZ = 22e6                # 802.11b occupied bandwidth
 HALF_SPAN_MHZ = 20
-Y_RANGE = (-70, -25)          # PSD, dBm/MHz
+Y_RANGE = (-70, -20)          # PSD, dBm/MHz
 LINE_WIDTH = 0.6
 
 ACCEPTED = [20, 16, 12, 8, 4, 2]
@@ -104,12 +104,12 @@ def main():
         "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
         "xtick.direction": "in", "ytick.direction": "in",
     })
-    fig, axes = plt.subplots(3, 1, figsize=(FIG_WIDTH_MM / 25.4, FIG_HEIGHT_MM / 25.4),
-                             sharex=True, sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(FIG_WIDTH_MM / 25.4, FIG_HEIGHT_MM / 25.4),
+                             sharey=True)
     rows = ["channel,trace,file,channel_power_dBm,minus_ambient_dB"]
     for k, (ch, ax) in enumerate(zip(CHANNELS, axes)):
         fc = CH_FREQ_HZ[ch]
-        ax.axvspan(-10, 10, color="#f2f2f2", zorder=0)
+        ax.axvspan(-CHANNEL_BW_HZ / 2e6, CHANNEL_BW_HZ / 2e6, color="#f2f2f2", zorder=0)
         fa, pa, rbwa = read_trace(AMB_FOLDER / AMBIENT_FILE[ch])
         amb = channel_power(fa, pa, fc, rbwa)
         traces = [(s, ramp(CH_COLORS[ch], RAMP_WHITE_MIX[i]), "-", f"{req_name(s)}")
@@ -126,17 +126,18 @@ def main():
         rows.append(f"CH{ch},ambient,{AMBIENT_FILE[ch]},{amb:.2f},0")
         ax.plot((fa - fc) / 1e6, pa + psd_offset(rbwa), "--", color=COLOR_AMB, lw=0.8,
                 label=f"TX off: {fmt(amb)}", zorder=5)
-        ax.text(0.01, 0.95, f"({'abc'[k]}) CH{ch}", transform=ax.transAxes, va="top",
-                fontsize=FONT_SIZE)
+        ax.set_title(f"({'abc'[k]}) CH{ch}", fontsize=FONT_SIZE - 1, pad=2)
         ax.set_xlim(-HALF_SPAN_MHZ, HALF_SPAN_MHZ)
         ax.set_ylim(*Y_RANGE)
         ax.grid(True, lw=0.3, color="#d9d9d9")
-        ax.legend(loc="upper right", ncol=3, frameon=True, framealpha=0.9,
+        ax.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.9,
                   title="channel power (dBm)", title_fontsize=LEGEND_SIZE,
-                  handlelength=1.6, columnspacing=0.8, borderpad=0.3, labelspacing=0.15)
-        ax.set_ylabel("PSD (dBm/MHz)")
-    axes[-1].set_xlabel("Frequency offset from channel centre (MHz)")
-    fig.tight_layout(pad=0.3, h_pad=0.4)
+                  handlelength=1.3, columnspacing=0.5, borderpad=0.3, labelspacing=0.1,
+                  handletextpad=0.3)
+        ax.set_xticks([-15, 0, 15])
+        ax.set_xlabel("Offset (MHz)")
+    axes[0].set_ylabel("PSD (dBm/MHz)")
+    fig.tight_layout(pad=0.3, w_pad=0.4)
     fig.savefig(OUT_FILE, dpi=DPI, pil_kwargs={"quality": 95})
     CP_OUT.write_text("\n".join(rows) + "\n")
     print("saved", OUT_FILE)
