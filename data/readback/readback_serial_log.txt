@@ -1,0 +1,208 @@
+ESP-ROM:esp32c5-eco3-20250704
+Build:Jul  4 2025
+rst:0x1 (POWERON),boot:0x10 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x408556c0,len:0x15c0
+load:0x4084bba0,len:0xde0
+--- 0x4084bba0: esp_bootloader_get_description at C:/esp/v6.1/esp-idf/components/esp_bootloader_format/esp_bootloader_desc.c:40
+load:0x4084e5a0,len:0x3278
+--- 0x4084e5a0: is_xmc_chip_strict at C:/esp/v6.1/esp-idf/components/bootloader_support/bootloader_flash/src/bootloader_flash.c:911
+entry 0x4084bbaa
+--- 0x4084bbaa: call_start_cpu0 at C:/esp/v6.1/esp-idf/components/bootloader/subproject/main/bootloader_start.c:27
+[0;32mI (23) boot: ESP-IDF v6.1 2nd stage bootloader[0m
+[0;32mI (23) boot: compile time Dec  3 2026 19:37:17[0m
+[0;32mI (24) boot: chip revision: v1.2[0m
+[0;32mI (25) boot: efuse block revision: v0.3[0m
+[0;32mI (27) boot.esp32c5: SPI Speed      : 80MHz[0m
+[0;32mI (31) boot.esp32c5: SPI Mode       : DIO[0m
+[0;32mI (34) boot.esp32c5: SPI Flash Size : 2MB[0m
+[0;32mI (38) boot: Enabling RNG early entropy source...[0m
+[0;32mI (43) boot: Partition Table:[0m
+[0;32mI (45) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (52) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (58) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (65) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (71) boot: End of partition table[0m
+[0;32mI (75) esp_image: segment 0: paddr=00010020 vaddr=420b0020 size=1df4ch (122700) map[0m
+[0;32mI (104) esp_image: segment 1: paddr=0002df74 vaddr=40800000 size=020a4h (  8356) load[0m
+[0;32mI (106) esp_image: segment 2: paddr=00030020 vaddr=42000020 size=a2090h (663696) map[0m
+[0;32mI (221) esp_image: segment 3: paddr=000d20b8 vaddr=408020a4 size=12f18h ( 77592) load[0m
+[0;32mI (237) esp_image: segment 4: paddr=000e4fd8 vaddr=40815000 size=04790h ( 18320) load[0m
+[0;32mI (246) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (246) boot: Disabling RNG early entropy source...[0m
+[0;32mI (257) MSPI Timing: Enter flash timing tuning[0m
+[0;32mI (258) cpu_start: Unicore app[0m
+[0;32mI (267) cpu_start: GPIO 12 and 11 are used as console UART I/O pins[0m
+[0;32mI (267) cpu_start: Pro cpu start user code[0m
+[0;32mI (268) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (270) app_init: Application information:[0m
+[0;32mI (273) app_init: Project name:     tx_power_readback[0m
+[0;32mI (278) app_init: App version:      1[0m
+[0;32mI (281) app_init: Compile time:     Dec  3 2026 19:36:19[0m
+[0;32mI (287) app_init: ELF file SHA256:  0eb0a9da1...[0m
+[0;32mI (291) app_init: ESP-IDF:          v6.1[0m
+[0;32mI (295) efuse_init: Min chip rev:     v1.0[0m
+[0;32mI (298) efuse_init: Max chip rev:     v1.99 [0m
+[0;32mI (302) efuse_init: Chip rev:         v1.2[0m
+[0;32mI (306) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (312) heap_init: At 4081FC10 len 0003C990 (242 KiB): RAM[0m
+[0;32mI (318) heap_init: At 4085C5A0 len 00002F58 (11 KiB): RAM[0m
+[0;32mI (323) heap_init: At 50000000 len 00003FE8 (15 KiB): RTCRAM[0m
+[0;32mI (329) spi_flash: detected chip: boya[0m
+[0;32mI (332) spi_flash: flash io: dio[0m
+[0;33mW (335) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (347) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (353) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;33mW (360) spi_flash: CPU frequency is set to 240MHz. esp_flash_write_encrypted() will automatically limit CPU frequency to 160MHz during execution.[0m
+[0;32mI (372) coexist: coex firmware version: a830d28[0m
+[0;32mI (377) coexist: coexist rom version a52de0b[0m
+[0;32mI (381) main_task: Started on CPU0[0m
+[0;32mI (381) main_task: Calling app_main()[0m
+[0;32mI (391) pp: pp rom version: b025441[0m
+[0;32mI (391) net80211: net80211 rom version: b025441[0m
+[0;32mI (401) wifi:wifi driver task: 40825574, prio:23, stack:6656, core=0[0m
+[0;32mI (401) wifi:wifi firmware version: e12a754[0m
+[0;32mI (401) wifi:wifi certification version: v7.0[0m
+[0;32mI (401) wifi:config NVS flash: enabled[0m
+[0;32mI (411) wifi:config nano formatting: disabled[0m
+[0;32mI (411) wifi:mac_version:HAL_MAC_ESP32AX_752MP_ECO2,ut_version:N, band mode:0x3[0m
+[0;32mI (421) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (421) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (431) wifi:Init management short buffer num: 32[0m
+[0;32mI (431) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (431) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (441) wifi:Init static rx buffer size: 1700 (rxctrl:64, csi:512)[0m
+[0;32mI (441) wifi:Init static rx buffer num: 10[0m
+[0;32mI (451) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (451) wifi_init: rx ba win: 6[0m
+[0;32mI (461) wifi_init: accept mbox: 6[0m
+[0;32mI (461) wifi_init: tcpip mbox: 32[0m
+[0;32mI (461) wifi_init: udp mbox: 6[0m
+[0;32mI (461) wifi_init: tcp mbox: 6[0m
+[0;32mI (471) wifi_init: tcp tx win: 5760[0m
+[0;32mI (471) wifi_init: tcp rx win: 5760[0m
+[0;32mI (471) wifi_init: tcp mss: 1440[0m
+[0;32mI (481) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (481) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (481) wifi_init: WiFi SLP IRAM OP enabled[0m
+[0;32mI (491) phy_init: phy_version 109,edb400d6,Mar 10 2026,10:22:11[0m
+[0;32mI (1051) wifi:11ax coex: WDEVAX_PTI0(0x55777555), WDEVAX_PTI1(0x00003377).[0m
+
+[0;32mI (1061) wifi:mode : sta (10:bd:a3:db:19:a0)[0m
+[0;32mI (1061) wifi:enable tsf[0m
+[0;32mI (1061) ESPNOW: espnow [version: 2.0] init[0m
+INFO,IDF,v6.1
+INFO,default_readback_raw,80,20.00 dBm
+CSV,pass,req_dBm,raw_sent,set_return,readback_raw,readback_dBm,get_return
+CSV,A,20,80,ESP_OK,80,20.00,ESP_OK
+CSV,A,16,64,ESP_OK,64,16.00,ESP_OK
+CSV,A,12,48,ESP_OK,48,12.00,ESP_OK
+CSV,A,8,32,ESP_OK,32,8.00,ESP_OK
+CSV,A,4,16,ESP_OK,16,4.00,ESP_OK
+CSV,A,0,0,ESP_ERR_INVALID_ARG,16,4.00,ESP_OK
+CSV,A,-4,-16,ESP_ERR_INVALID_ARG,16,4.00,ESP_OK
+CSV,A,-8,-32,ESP_ERR_INVALID_ARG,16,4.00,ESP_OK
+CSV,A,-12,-48,ESP_ERR_INVALID_ARG,16,4.00,ESP_OK
+CSV,A,-16,-64,ESP_ERR_INVALID_ARG,16,4.00,ESP_OK
+CSV,A,-20,-80,ESP_ERR_INVALID_ARG,16,4.00,ESP_OK
+CSV,B,20,80,ESP_OK,80,20.00,ESP_OK
+CSV,B,16,64,ESP_OK,64,16.00,ESP_OK
+CSV,B,12,48,ESP_OK,48,12.00,ESP_OK
+CSV,B,8,32,ESP_OK,32,8.00,ESP_OK
+CSV,B,4,16,ESP_OK,16,4.00,ESP_OK
+CSV,B,0,0,ESP_ERR_INVALID_ARG,80,20.00,ESP_OK
+CSV,B,-4,-16,ESP_ERR_INVALID_ARG,80,20.00,ESP_OK
+CSV,B,-8,-32,ESP_ERR_INVALID_ARG,80,20.00,ESP_OK
+CSV,B,-12,-48,ESP_ERR_INVALID_ARG,80,20.00,ESP_OK
+CSV,B,-16,-64,ESP_ERR_INVALID_ARG,80,20.00,ESP_OK
+CSV,B,-20,-80,ESP_ERR_INVALID_ARG,80,20.00,ESP_OK
+CSV,C,20,80,ESP_OK,80,20.00,ESP_OK
+CSV,C,16,64,ESP_OK,64,16.00,ESP_OK
+CSV,C,12,48,ESP_OK,48,12.00,ESP_OK
+CSV,C,8,32,ESP_OK,32,8.00,ESP_OK
+CSV,C,4,16,ESP_OK,16,4.00,ESP_OK
+CSV,C,0,8,ESP_OK,8,2.00,ESP_OK
+CSV,C,-4,8,ESP_OK,8,2.00,ESP_OK
+CSV,C,-8,8,ESP_OK,8,2.00,ESP_OK
+CSV,C,-12,8,ESP_OK,8,2.00,ESP_OK
+CSV,C,-16,8,ESP_OK,8,2.00,ESP_OK
+CSV,C,-20,8,ESP_OK,8,2.00,ESP_OK
+CSV,D,-99,8,ESP_OK,8,2.00,ESP_OK
+CSV,D,-99,9,ESP_OK,9,2.25,ESP_OK
+CSV,D,-99,10,ESP_OK,10,2.50,ESP_OK
+CSV,D,-99,11,ESP_OK,11,2.75,ESP_OK
+CSV,D,-99,12,ESP_OK,12,3.00,ESP_OK
+CSV,D,-99,13,ESP_OK,13,3.25,ESP_OK
+CSV,D,-99,14,ESP_OK,14,3.50,ESP_OK
+CSV,D,-99,15,ESP_OK,15,3.75,ESP_OK
+CSV,D,-99,16,ESP_OK,16,4.00,ESP_OK
+CSV,D,-99,17,ESP_OK,17,4.25,ESP_OK
+CSV,D,-99,18,ESP_OK,18,4.50,ESP_OK
+CSV,D,-99,19,ESP_OK,19,4.75,ESP_OK
+CSV,D,-99,20,ESP_OK,20,5.00,ESP_OK
+CSV,D,-99,21,ESP_OK,21,5.25,ESP_OK
+CSV,D,-99,22,ESP_OK,22,5.50,ESP_OK
+CSV,D,-99,23,ESP_OK,23,5.75,ESP_OK
+CSV,D,-99,24,ESP_OK,24,6.00,ESP_OK
+CSV,D,-99,25,ESP_OK,25,6.25,ESP_OK
+CSV,D,-99,26,ESP_OK,26,6.50,ESP_OK
+CSV,D,-99,27,ESP_OK,27,6.75,ESP_OK
+CSV,D,-99,28,ESP_OK,28,7.00,ESP_OK
+CSV,D,-99,29,ESP_OK,29,7.25,ESP_OK
+CSV,D,-99,30,ESP_OK,30,7.50,ESP_OK
+CSV,D,-99,31,ESP_OK,31,7.75,ESP_OK
+CSV,D,-99,32,ESP_OK,32,8.00,ESP_OK
+CSV,D,-99,33,ESP_OK,33,8.25,ESP_OK
+CSV,D,-99,34,ESP_OK,34,8.50,ESP_OK
+CSV,D,-99,35,ESP_OK,35,8.75,ESP_OK
+CSV,D,-99,36,ESP_OK,36,9.00,ESP_OK
+CSV,D,-99,37,ESP_OK,37,9.25,ESP_OK
+CSV,D,-99,38,ESP_OK,38,9.50,ESP_OK
+CSV,D,-99,39,ESP_OK,39,9.75,ESP_OK
+CSV,D,-99,40,ESP_OK,40,10.00,ESP_OK
+CSV,D,-99,41,ESP_OK,41,10.25,ESP_OK
+CSV,D,-99,42,ESP_OK,42,10.50,ESP_OK
+CSV,D,-99,43,ESP_OK,43,10.75,ESP_OK
+CSV,D,-99,44,ESP_OK,44,11.00,ESP_OK
+CSV,D,-99,45,ESP_OK,45,11.25,ESP_OK
+CSV,D,-99,46,ESP_OK,46,11.50,ESP_OK
+CSV,D,-99,47,ESP_OK,47,11.75,ESP_OK
+CSV,D,-99,48,ESP_OK,48,12.00,ESP_OK
+CSV,D,-99,49,ESP_OK,49,12.25,ESP_OK
+CSV,D,-99,50,ESP_OK,50,12.50,ESP_OK
+CSV,D,-99,51,ESP_OK,51,12.75,ESP_OK
+CSV,D,-99,52,ESP_OK,52,13.00,ESP_OK
+CSV,D,-99,53,ESP_OK,53,13.25,ESP_OK
+CSV,D,-99,54,ESP_OK,54,13.50,ESP_OK
+CSV,D,-99,55,ESP_OK,55,13.75,ESP_OK
+CSV,D,-99,56,ESP_OK,56,14.00,ESP_OK
+CSV,D,-99,57,ESP_OK,57,14.25,ESP_OK
+CSV,D,-99,58,ESP_OK,58,14.50,ESP_OK
+CSV,D,-99,59,ESP_OK,59,14.75,ESP_OK
+CSV,D,-99,60,ESP_OK,60,15.00,ESP_OK
+CSV,D,-99,61,ESP_OK,61,15.25,ESP_OK
+CSV,D,-99,62,ESP_OK,62,15.50,ESP_OK
+CSV,D,-99,63,ESP_OK,63,15.75,ESP_OK
+CSV,D,-99,64,ESP_OK,64,16.00,ESP_OK
+CSV,D,-99,65,ESP_OK,65,16.25,ESP_OK
+CSV,D,-99,66,ESP_OK,66,16.50,ESP_OK
+CSV,D,-99,67,ESP_OK,67,16.75,ESP_OK
+CSV,D,-99,68,ESP_OK,68,17.00,ESP_OK
+CSV,D,-99,69,ESP_OK,69,17.25,ESP_OK
+CSV,D,-99,70,ESP_OK,70,17.50,ESP_OK
+CSV,D,-99,71,ESP_OK,71,17.75,ESP_OK
+CSV,D,-99,72,ESP_OK,72,18.00,ESP_OK
+CSV,D,-99,73,ESP_OK,73,18.25,ESP_OK
+CSV,D,-99,74,ESP_OK,74,18.50,ESP_OK
+CSV,D,-99,75,ESP_OK,75,18.75,ESP_OK
+CSV,D,-99,76,ESP_OK,76,19.00,ESP_OK
+CSV,D,-99,77,ESP_OK,77,19.25,ESP_OK
+CSV,D,-99,78,ESP_OK,78,19.50,ESP_OK
+CSV,D,-99,79,ESP_OK,79,19.75,ESP_OK
+CSV,D,-99,80,ESP_OK,80,20.00,ESP_OK
+CSV,D,-99,81,ESP_OK,80,20.00,ESP_OK
+CSV,D,-99,82,ESP_OK,80,20.00,ESP_OK
+CSV,D,-99,83,ESP_OK,80,20.00,ESP_OK
+CSV,D,-99,84,ESP_OK,80,20.00,ESP_OK
+INFO,done
+[0;32mI (8561) main_task: Returned from app_main()[0m

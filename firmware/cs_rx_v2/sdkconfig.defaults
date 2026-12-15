@@ -1,0 +1,14 @@
+# sdkconfig.defaults — RX firmware
+# ESP32-C5 DevKit v2.0 (N16R8) — 16 MB flash
+
+# ── Flash size ──────────────────────────────────
+# Chip has 16 MB (N16R8); default IDF builds for 2 MB → size-mismatch warning
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="16MB"
+
+# ── Log monitor baud rate ───────────────────────
+# Match the 921600 baud we set in uart_baud_init() so idf.py monitor is in sync
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=921600
+
+# ── CSI ────────────────────────────────────────
+CONFIG_ESP_WIFI_CSI_ENABLED=y
