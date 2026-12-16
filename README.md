@@ -1,10 +1,10 @@
-# Requested versus Effective Transmit Power of the ESP32-C5 over ESP-NOW
+# Evaluating Requested versus Effective Transmit Power, Link Quality, and Energy Efficiency of the ESP32-C5 over ESP-NOW
 
 Firmware, raw measurement data and plotting scripts for the paper
 
 > N. Phusam, A. Sangthong, B. Yana, N. Wongsin, C. Mahatthanajatuphat, N. Chudpooti,
-> T. Suangun, "Requested versus Effective Transmit Power of the ESP32-C5 over ESP-NOW:
-> Spectrum, Link Quality and Energy," ICISN 2027 (under review).
+> T. Suangun, "Evaluating Requested versus Effective Transmit Power, Link Quality,
+> and Energy Efficiency of the ESP32-C5 over ESP-NOW," ICISN 2027 (under review).
 
 Corresponding author: Thanakarn Suangun (thanakarn.su@up.ac.th)
 
@@ -15,12 +15,13 @@ Corresponding author: Thanakarn Suangun (thanakarn.su@up.ac.th)
 | Radio | ESP32-C5-WROOM-1U-N16R8 (u.FL connector), 2 boards (board 1, board 2) |
 | Link | ESP-NOW broadcast, default rate (1 Mbps DSSS), 20 MHz, CH1 / CH6 / CH13, 62-byte packet every 10 ms |
 | Antennas | R1, R2: dual-band (2.4/5 GHz) rubber monopoles, SMA |
-| Instruments | Keysight N5225B VNA; Keysight N9322C spectrum analyzer; INA219 (0.1 Ω shunt) read by a second ESP32 |
+| Instruments | Keysight N5225B VNA; Keysight N9322C spectrum analyzer; Keysight N9310A signal generator (CW reference); INA219 (0.1 Ω shunt) read by a second ESP32 |
 | Toolchain | ESP-IDF v6.1.0, target `esp32c5` |
+| Defaults | power save `WIFI_PS_MIN_MODEM` (inactive, no AP connection), country code 01; send status of `esp_now_send()` not logged |
 
 TX power is requested with `esp_wifi_set_max_tx_power()` as 4 × dBm (raw value).
 The driver applies raw 8–80 unchanged, caps 81–84 at 80 and rejects values ≤ 0
-(`ESP_ERR_INVALID_ARG`, previous setting kept); see `data/readback`.
+(`ESP_ERR_INVALID_ARG`, previous setting kept); raw values 1–7 were not tested; see `data/readback`.
 
 ## Repository layout
 
@@ -38,8 +39,9 @@ data/
   file_index.csv            new file name -> original name at measurement time
   antenna/                  VNA S11 of R1, R2 and S21 R1-R2 at 13/24/50 cm, gain table   -> Fig. 2
   cable_loss/               VNA S11/S21/S22 of the SMA cable and adapters
-  cw_reference/             CW from a Keysight N9310A through the SMA cable and through the
-                            u.FL pigtail: analyzer linearity, pigtail loss, cw_reference.py
+  cw_reference/             CW from a Keysight N9310A through the SMA cable and through a
+                            u.FL pigtail of the same model as on the board (two SMA adapters):
+                            analyzer linearity, pigtail loss, cw_reference.py
   readback/                 readback results (CSV) and serial log
   spectrum/
     conducted/board1, board2  conducted spectra, 8 requests x 3 channels   -> Fig. 3
@@ -48,7 +50,7 @@ data/
     rms_check/                RMS and max-hold cross-check, board 1, CH6
   case_study/               one CSV per channel / distance / run              -> Fig. 5
     excluded_incomplete_repeat/  CH6 3 m repeat without run 3 (not used)
-  current/                  INA219 records, current_v3_summary.csv, energy_table.py -> Table 2
+  current/                  INA219 records, current_v3_summary.csv, energy_table.py -> Table 1
 scripts/
   fig01_setup/              make_fig01_setup_v2.py and photos               -> Fig. 1
 ```
@@ -68,7 +70,7 @@ scripts/
 Examples: `cond_b1_ch06_p20dBm.csv`, `rx1m_b1_ch13_p08dBm.csv`, `ambient_ch06_run2.csv`,
 `cs_ch01_d1.5m_run2_asc.csv`, `current_ch06_p04dBm.csv`.
 
-## Reproducing the figures and Table 2
+## Reproducing the figures and Table 1
 
 Python 3 with `numpy`, `pandas`, `matplotlib`, `pillow` (and `pyserial` for the loggers).
 
@@ -91,7 +93,7 @@ cd scripts/fig01_setup && python make_fig01_setup_v2.py
   tx_ts_us, rx_ts_us, inter_us, rssi, noise, rate, sig_len, ch, bb_format, rx_state`.
   Loss = 1 - (distinct `seq` 0-999) / 1000 per request.
   `case_study_v2_summary.csv` is the summary written by the logger during the measurement.
-- **Current**: `t_us, raw, current_mA`, one INA219 sample per 0.54 ms, TX supplied at its 5 V pin.
+- **Current**: `t_us, raw, current_mA`, one INA219 conversion per 0.53 ms, recorded at 1.85 kS/s, TX supplied at its 5 V pin.
   `current_idle_not_sending.csv` = board powered, ESP-NOW initialized, not sending;
   `current_sensor_offset_unpowered.csv` = TX board unpowered (sensor offset).
   In `current_v3_summary.csv`, rows marked `not_included` are setup records (offset, LED test,
@@ -104,6 +106,7 @@ cd scripts/fig01_setup && python make_fig01_setup_v2.py
   offset to give the loss of each path (SMA cable 1.0-1.3 dB, pigtail with two adapters
   2.3-3.1 dB at 0 and -20 dBm).
 
+- R2 connects to the analyzer through the N-to-SMA adapter of the CW reference.
 - Absolute conducted levels are uncalibrated (see the paper); only relative levels are interpreted.
 - Original file names at measurement time are listed in `data/file_index.csv`.
 
